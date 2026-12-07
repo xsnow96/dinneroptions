@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>권이사님과 즐거운시간을보내며함께어울렸던것뿐인데</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .page-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--surface);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      transition: max-width 0.25s ease;
+    }
+
+    body.desktop-view .page-shell {
+      max-width: 1280px;
+      margin: 20px auto;
+      border-radius: 20px;
+      overflow: clip;
+    }
+
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .main-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .view-toggle {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .view-toggle:hover {
+      background: #eef2f7;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    body.desktop-view .nav-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: #9ca3af;
+      background: #f9fafb;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .content {
+      padding: 16px 14px 36px;
+    }
+
+    .cards-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.desktop-view .cards-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .restaurant-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      scroll-margin-top: 132px;
+    }
+
+    .catchphrase-banner {
+      padding: 13px 16px;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .banner-1 { background: linear-gradient(135deg, #1e293b, #334155); }
+    .banner-2 { background: linear-gradient(135deg, #0f766e, #0284c7); }
+    .banner-3 { background: linear-gradient(135deg, #1d4ed8, #4338ca); }
+    .banner-4 { background: linear-gradient(135deg, #9a3412, #dc2626); }
+
+    .card-body {
+      padding: 15px 16px 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .store-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .store-area {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-list li {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2937;
+      padding: 7px 10px;
+      background: #f9fafb;
+      border-radius: 8px;
+      border: 1px solid #f1f5f9;
+    }
+
+    .note-text {
+      font-size: 13px;
+      color: #374151;
+      margin-top: 10px;
+    }
+
+    .map-link {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+      text-decoration: none;
+      background: #111827;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .map-link:hover {
+      background: #1f2937;
+    }
+
+    .compare-section {
+      margin-top: 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fafafa;
+    }
+
+    .compare-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 520px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    td {
+      background: #ffffff;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" id="pageShell">
+    <header class="sticky-top" id="stickyHeader">
+      <div class="header-top">
+        <h1 class="main-title">권이사님과 즐거운시간을보내며함께어울렸던것뿐인데</h1>
+        <button type="button" class="view-toggle" id="viewToggleBtn">PC 넓게 보기</button>
+      </div>
+      <nav class="nav-grid" aria-label="식당 빠른 이동">
+        <button type="button" class="nav-btn active" data-target="store-1">1. 로바타소노</button>
+        <button type="button" class="nav-btn" data-target="store-2">2. 잔상</button>
+        <button type="button" class="nav-btn" data-target="store-3">3. 이춘명숙성회</button>
+        <button type="button" class="nav-btn" data-target="store-4">4. 강서풍천민물장어</button>
+      </nav>
+    </header>
+
+    <main class="content" id="scrollArea">
+      <div class="cards-wrap">
+        <article class="restaurant-card" id="store-1">
+          <div class="catchphrase-banner banner-1">오스템 뷰 맛집</div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="store-name">로바타소노</h2>
+              <span class="store-area">마곡나루역 인근</span>
+            </div>
+            <div class="section-label">저녁 메뉴</div>
+            <ul class="menu-list">
+              <li>소노한상 · 사시미 및 일품요리</li>
+            </ul>
+            <p class="note-text">원목 인테리어와 차분한 저녁 분위기, 오스템 뷰를 즐기기 좋은 곳</p>
+            <a class="map-link" href="https://naver.me/FeXRguH4" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card" id="store-2">
+          <div class="catchphrase-banner banner-2">여수식 삼치회와 함께</div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="store-name">잔상</h2>
+              <span class="store-area">마곡나루역 인근</span>
+            </div>
+            <div class="section-label">저녁 메뉴</div>
+            <ul class="menu-list">
+              <li>여수식 삼치회</li>
+              <li>대방어회</li>
+            </ul>
+            <p class="note-text">저녁 회 메뉴 중심 구성, 여수식 삼치회와 제철 대방어회를 함께 즐기기 좋은 곳</p>
+            <a class="map-link" href="https://naver.me/5wrftUds" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card" id="store-3">
+          <div class="catchphrase-banner banner-3">마곡 일대 숙성회 강자</div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="store-name">이춘명숙성회</h2>
+              <span class="store-area">마곡역 인근</span>
+            </div>
+            <div class="section-label">저녁 메뉴</div>
+            <ul class="menu-list">
+              <li>이춘명스페셜</li>
+              <li>저온 숙성회 모둠</li>
+            </ul>
+            <p class="note-text">이춘명스페셜을 중심으로 한 숙성회 라인업과 깔끔한 저녁 자리</p>
+            <a class="map-link" href="https://naver.me/GwpMwBgB" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card" id="store-4">
+          <div class="catchphrase-banner banner-4">장어에 올인 스끼다시 따위 없음</div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="store-name">강서풍천민물장어</h2>
+              <span class="store-area">방신시장 인근</span>
+            </div>
+            <div class="section-label">저녁 메뉴</div>
+            <ul class="menu-list">
+              <li>풍천민물장어 숯불구이</li>
+            </ul>
+            <p class="note-text">장어 본연의 맛과 숯불구이에만 집중하는 직관적인 구성</p>
+            <a class="map-link" href="https://naver.me/GwpMNONd" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>
+          </div>
+        </article>
+      </div>
+
+      <section class="compare-section" aria-label="식당 한눈에 비교">
+        <h2 class="compare-title">한눈에 비교</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>로바타소노</th>
+                <th>잔상</th>
+                <th>이춘명숙성회</th>
+                <th>강서풍천민물장어</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>캐치프레이즈</th>
+                <td><strong>오스템 뷰 맛집</strong></td>
+                <td><strong>여수식 삼치회와 함께</strong></td>
+                <td><strong>마곡 일대 숙성회 강자</strong></td>
+                <td><strong>장어에 올인 스끼다시 따위 없음</strong></td>
+              </tr>
+              <tr>
+                <th>저녁 핵심</th>
+                <td>소노한상·사시미·뷰</td>
+                <td>여수식 삼치회, 대방어회</td>
+                <td>이춘명스페셜·숙성회</td>
+                <td>풍천민물장어 단일 집중</td>
+              </tr>
+              <tr>
+                <th>지도</th>
+                <td><a href="https://naver.me/FeXRguH4" target="_blank" rel="noopener noreferrer">링크</a></td>
+                <td><a href="https://naver.me/5wrftUds" target="_blank" rel="noopener noreferrer">링크</a></td>
+                <td><a href="https://naver.me/GwpMwBgB" target="_blank" rel="noopener noreferrer">링크</a></td>
+                <td><a href="https://naver.me/GwpMNONd" target="_blank" rel="noopener noreferrer">링크</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const navButtons = Array.from(document.querySelectorAll('.nav-btn'));
+    const cards = Array.from(document.querySelectorAll('.restaurant-card'));
+    const stickyHeader = document.getElementById('stickyHeader');
+    const viewToggleBtn = document.getElementById('viewToggleBtn');
+    const desktopMedia = window.matchMedia('(min-width: 768px)');
+    let hasManualView = false;
+
+    function syncScrollMargins() {
+      const headerHeight = stickyHeader.getBoundingClientRect().height;
+      cards.forEach((card) => {
+        card.style.scrollMarginTop = `${Math.ceil(headerHeight + 12)}px`;
+      });
+    }
+
+    function setDesktopView(isDesktop) {
+      document.body.classList.toggle('desktop-view', isDesktop);
+      viewToggleBtn.textContent = isDesktop ? '모바일 뷰 보기' : 'PC 넓게 보기';
+      viewToggleBtn.setAttribute('aria-pressed', String(isDesktop));
+      setTimeout(syncScrollMargins, 60);
+    }
+
+    function setActiveButton(targetId) {
+      navButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.target === targetId);
+      });
+    }
+
+    function scrollToCard(targetId) {
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      syncScrollMargins();
+      const headerHeight = stickyHeader.getBoundingClientRect().height;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: 'smooth'
+      });
+      setActiveButton(targetId);
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scrollToCard(btn.dataset.target);
+      });
+    });
+
+    setDesktopView(desktopMedia.matches);
+    desktopMedia.addEventListener('change', (event) => {
+      if (!hasManualView) {
+        setDesktopView(event.matches);
+      }
+    });
+
+    viewToggleBtn.addEventListener('click', () => {
+      hasManualView = true;
+      setDesktopView(!document.body.classList.contains('desktop-view'));
+    });
+
+    window.addEventListener('scroll', () => {
+      const headerHeight = stickyHeader.getBoundingClientRect().height;
+      let currentId = cards[0]?.id;
+
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        if (rect.top <= headerHeight + 48) {
+          currentId = card.id;
+        }
+      }
+      if (currentId) {
+        setActiveButton(currentId);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', syncScrollMargins);
+    syncScrollMargins();
+  </script>
+</body>
+</html>
