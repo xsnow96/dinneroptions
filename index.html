@@ -4,404 +4,367 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>권이사님과 즐거운시간을보내며함께어울렸던것뿐인데</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
-    :root {
-      --bg: #f4f5f7;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #111827;
-    }
-
     * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      word-break: keep-all;
     }
-
     html {
       scroll-behavior: smooth;
     }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      word-break: keep-all;
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-
-    .page-shell {
-      max-width: 440px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--surface);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
-      transition: max-width 0.25s ease;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-
-    body.desktop-view .page-shell {
-      max-width: 1280px;
-      margin: 20px auto;
-      border-radius: 20px;
+    /* 모바일 프레임 시뮬레이션 (데스크톱 기본 진입 시) */
+    body.mobile-mode {
+      background-color: #f3f4f6;
+    }
+    body.mobile-mode #appShell {
+      max-width: 430px;
+      margin: 16px auto;
+      background-color: #ffffff;
+      border-radius: 36px;
+      border: 8px solid #111827;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
       overflow: clip;
+      min-height: calc(100vh - 32px);
     }
-
-    .sticky-top {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px 10px;
+    @media (max-width: 480px) {
+      body.mobile-mode {
+        background-color: #ffffff;
+      }
+      body.mobile-mode #appShell {
+        max-width: 100%;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
     }
-
-    .header-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+    body.desktop-mode {
+      background-color: #f8fafc;
     }
-
-    .main-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-      color: var(--text);
+    body.desktop-mode #appShell {
+      max-width: 1280px;
+      margin: 0 auto;
+      background-color: #f8fafc;
     }
-
-    .view-toggle {
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .view-toggle:hover {
-      background: #eef2f7;
-    }
-
-    .nav-grid {
+    body.desktop-mode #cardsContainer {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-
-    body.desktop-view .nav-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .nav-btn {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: left;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: all 0.15s ease;
-    }
-
-    .nav-btn:hover {
-      border-color: #9ca3af;
-      background: #f9fafb;
-    }
-
-    .nav-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .content {
-      padding: 16px 14px 36px;
-    }
-
-    .cards-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    body.desktop-view .cards-wrap {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .restaurant-card {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      background: #ffffff;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-      scroll-margin-top: 132px;
-    }
-
-    .catchphrase-banner {
-      padding: 13px 16px;
-      color: #ffffff;
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-    }
-
-    .banner-1 { background: linear-gradient(135deg, #1e293b, #334155); }
-    .banner-2 { background: linear-gradient(135deg, #0f766e, #0284c7); }
-    .banner-3 { background: linear-gradient(135deg, #1d4ed8, #4338ca); }
-    .banner-4 { background: linear-gradient(135deg, #9a3412, #dc2626); }
-
-    .card-body {
-      padding: 15px 16px 16px;
-    }
-
-    .card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .store-name {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .store-area {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-top: 10px;
-      margin-bottom: 5px;
-    }
-
-    .menu-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .menu-list li {
-      font-size: 14px;
-      font-weight: 600;
-      color: #1f2937;
-      padding: 7px 10px;
-      background: #f9fafb;
-      border-radius: 8px;
-      border: 1px solid #f1f5f9;
-    }
-
-    .note-text {
-      font-size: 13px;
-      color: #374151;
-      margin-top: 10px;
-    }
-
-    .map-link {
-      display: block;
-      margin-top: 14px;
-      text-align: center;
-      text-decoration: none;
-      background: #111827;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 10px;
-    }
-
-    .map-link:hover {
-      background: #1f2937;
-    }
-
-    .compare-section {
-      margin-top: 24px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      background: #fafafa;
-    }
-
-    .compare-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      min-width: 520px;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 8px 9px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      background: #f3f4f6;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    td {
-      background: #ffffff;
-      color: #1f2937;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
     }
   </style>
 </head>
-<body>
-  <div class="page-shell" id="pageShell">
-    <header class="sticky-top" id="stickyHeader">
-      <div class="header-top">
-        <h1 class="main-title">권이사님과 즐거운시간을보내며함께어울렸던것뿐인데</h1>
-        <button type="button" class="view-toggle" id="viewToggleBtn">PC 넓게 보기</button>
+<body class="mobile-mode text-slate-900 antialiased">
+  <div id="appShell">
+    <!-- 고정 상단 헤더 & 1~4 빠른 이동 바 -->
+    <header id="stickyHeader" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 pt-3 pb-3">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+          🌙 저녁 회식 · 모임 후보 4곳 비교
+        </span>
+        <button id="viewToggleBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer shrink-0">
+          🖥️ PC 넓게 보기
+        </button>
       </div>
-      <nav class="nav-grid" aria-label="식당 빠른 이동">
-        <button type="button" class="nav-btn active" data-target="store-1">1. 로바타소노</button>
-        <button type="button" class="nav-btn" data-target="store-2">2. 잔상</button>
-        <button type="button" class="nav-btn" data-target="store-3">3. 이춘명숙성회</button>
-        <button type="button" class="nav-btn" data-target="store-4">4. 강서풍천민물장어</button>
+
+      <h1 class="text-[17px] sm:text-lg font-extrabold tracking-tight text-slate-900 leading-snug mb-3">
+        권이사님과 즐거운시간을보내며함께어울렸던것뿐인데
+      </h1>
+
+      <!-- 1~4 빠른 이동 버튼 -->
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="식당 빠른 이동">
+        <button type="button" data-target="card-1" class="nav-pill active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-rose-700 text-white border-rose-700 shadow-sm">
+          1. 로바타소노
+        </button>
+        <button type="button" data-target="card-2" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+          2. 잔상
+        </button>
+        <button type="button" data-target="card-3" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+          3. 이춘명숙성회
+        </button>
+        <button type="button" data-target="card-4" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+          4. 강서풍천민물장어
+        </button>
       </nav>
     </header>
 
-    <main class="content" id="scrollArea">
-      <div class="cards-wrap">
-        <article class="restaurant-card" id="store-1">
-          <div class="catchphrase-banner banner-1">오스템 뷰 맛집</div>
-          <div class="card-body">
-            <div class="card-head">
-              <h2 class="store-name">로바타소노</h2>
-              <span class="store-area">마곡나루역 인근</span>
+    <!-- 메인 콘텐츠 -->
+    <main class="p-4 pb-10 space-y-6">
+      <div id="cardsContainer" class="space-y-6">
+        <!-- 후보 01: 로바타소노 -->
+        <article id="card-1" class="restaurant-card rounded-2xl border border-rose-200 bg-white shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-rose-700 to-pink-700 px-4 py-3.5 text-white">
+            <div class="flex items-center justify-between text-xs font-semibold text-rose-100 mb-1">
+              <span>🏛️ 핵심 캐치프레이즈</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold">후보 01</span>
             </div>
-            <div class="section-label">저녁 메뉴</div>
-            <ul class="menu-list">
-              <li>소노한상 · 사시미 및 일품요리</li>
-            </ul>
-            <p class="note-text">원목 인테리어와 차분한 저녁 분위기, 오스템 뷰를 즐기기 좋은 곳</p>
-            <a class="map-link" href="https://naver.me/FeXRguH4" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>
+            <p class="text-lg font-extrabold tracking-tight">“오스템 뷰 맛집”</p>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 mb-1.5">
+                프리미엄 이자카야 · 로바타야키
+              </span>
+              <h2 class="text-xl font-extrabold text-slate-900">로바타소노</h2>
+              <div class="mt-1.5 space-y-1 text-xs font-medium text-slate-600">
+                <p class="text-rose-700 font-semibold">📍 마곡나루역 인근 (오스템임플란트 트윈타워 뷰)</p>
+                <p>₩ 인당 약 4~6만 원대 (주류 포함 시 변동)</p>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-2">🍴 저녁 대표 메뉴</p>
+              <div class="space-y-2">
+                <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">소노한상</p>
+                    <p class="text-xs text-slate-600 mt-0.5">사시미 · 구이 · 튀김이 어우러진 시그니처 저녁 한상</p>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-white text-rose-700 border border-rose-200">핵심</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-sm font-bold text-slate-900">모둠 사시미</p>
+                  <p class="text-xs text-slate-600 mt-0.5">제철 숙성 생선과 해산물로 구성한 프리미엄 회</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-sm font-bold text-slate-900">로바타야끼 숯불구이</p>
+                  <p class="text-xs text-slate-600 mt-0.5">숯불 화로에서 구워낸 꼬치 및 일품 구이 요리</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-2">분위기 · 특징</p>
+              <ul class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>원목 감성의 세련된 인테리어와 오스템임플란트 트윈타워 뷰</span></li>
+                <li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>프라이빗 룸 완비로 접대 및 조용한 저녁 모임에 최적</span></li>
+              </ul>
+            </div>
+
+            <a href="https://naver.me/FeXRguH4" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#03C75A] hover:bg-[#02b351] text-white font-extrabold text-sm shadow-sm transition">
+              <span class="font-black">N</span> 네이버 지도 열기 ↗
+            </a>
           </div>
         </article>
 
-        <article class="restaurant-card" id="store-2">
-          <div class="catchphrase-banner banner-2">여수식 삼치회와 함께</div>
-          <div class="card-body">
-            <div class="card-head">
-              <h2 class="store-name">잔상</h2>
-              <span class="store-area">마곡나루역 인근</span>
+        <!-- 후보 02: 잔상 -->
+        <article id="card-2" class="restaurant-card rounded-2xl border border-amber-200 bg-white shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-3.5 text-white">
+            <div class="flex items-center justify-between text-xs font-semibold text-amber-100 mb-1">
+              <span>🐟 핵심 캐치프레이즈</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold">후보 02</span>
             </div>
-            <div class="section-label">저녁 메뉴</div>
-            <ul class="menu-list">
-              <li>여수식 삼치회</li>
-              <li>대방어회</li>
-            </ul>
-            <p class="note-text">저녁 회 메뉴 중심 구성, 여수식 삼치회와 제철 대방어회를 함께 즐기기 좋은 곳</p>
-            <a class="map-link" href="https://naver.me/5wrftUds" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>
+            <p class="text-lg font-extrabold tracking-tight">“여수식 삼치회와 함께”</p>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 mb-1.5">
+                세련된 감성 주점 · 제철 회
+              </span>
+              <h2 class="text-xl font-extrabold text-slate-900">잔상</h2>
+              <div class="mt-1.5 space-y-1 text-xs font-medium text-slate-600">
+                <p class="text-amber-700 font-semibold">📍 마곡나루역 인근</p>
+                <p>₩ 인당 약 3.5~5.5만 원대</p>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-2">🍴 저녁 대표 메뉴</p>
+              <div class="space-y-2">
+                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">여수식 숙성 삼치회</p>
+                    <p class="text-xs text-slate-600 mt-0.5">특제 간장 · 김 · 갓김치 곁들임 남도식 시그니처</p>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-white text-amber-800 border border-amber-200">핵심</span>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">제철 대방어회</p>
+                    <p class="text-xs text-slate-600 mt-0.5">삼치회와 함께 즐기는 기름지고 고소한 제철 대방어</p>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-white text-amber-800 border border-amber-200">핵심</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-sm font-bold text-slate-900">해산물 안주</p>
+                  <p class="text-xs text-slate-600 mt-0.5">술 한잔 곁들이기 좋은 깔끔한 제철 해산물 요리</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-2">분위기 · 특징</p>
+              <ul class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>여수식 숙성 삼치회와 대방어회를 함께 즐기는 제철 회 조합</span></li>
+                <li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>세련된 감성 주점 인테리어로 술 한잔하기 좋은 저녁 분위기</span></li>
+              </ul>
+            </div>
+
+            <a href="https://naver.me/5wrftUds" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#03C75A] hover:bg-[#02b351] text-white font-extrabold text-sm shadow-sm transition">
+              <span class="font-black">N</span> 네이버 지도 열기 ↗
+            </a>
           </div>
         </article>
 
-        <article class="restaurant-card" id="store-3">
-          <div class="catchphrase-banner banner-3">마곡 일대 숙성회 강자</div>
-          <div class="card-body">
-            <div class="card-head">
-              <h2 class="store-name">이춘명숙성회</h2>
-              <span class="store-area">마곡역 인근</span>
+        <!-- 후보 03: 이춘명숙성회 -->
+        <article id="card-3" class="restaurant-card rounded-2xl border border-indigo-200 bg-white shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-3.5 text-white">
+            <div class="flex items-center justify-between text-xs font-semibold text-blue-100 mb-1">
+              <span>🔪 핵심 캐치프레이즈</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold">후보 03</span>
             </div>
-            <div class="section-label">저녁 메뉴</div>
-            <ul class="menu-list">
-              <li>이춘명스페셜</li>
-              <li>저온 숙성회 모둠</li>
-            </ul>
-            <p class="note-text">이춘명스페셜을 중심으로 한 숙성회 라인업과 깔끔한 저녁 자리</p>
-            <a class="map-link" href="https://naver.me/GwpMwBgB" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>
+            <p class="text-lg font-extrabold tracking-tight">“마곡 일대 숙성회 강자”</p>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1.5">
+                24시간 저온 숙성 · 활어·숙성회 전문
+              </span>
+              <h2 class="text-xl font-extrabold text-slate-900">이춘명숙성회</h2>
+              <div class="mt-1.5 space-y-1 text-xs font-medium text-slate-600">
+                <p class="text-indigo-700 font-semibold">📍 마곡역 인근</p>
+                <p>₩ 인당 약 3.5~5만 원대</p>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-2">🍴 저녁 대표 메뉴</p>
+              <div class="space-y-2">
+                <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">이춘명스페셜</p>
+                    <p class="text-xs text-slate-600 mt-0.5">특수 부위와 최상급 숙성회를 한번에 즐기는 시그니처</p>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-white text-indigo-700 border border-indigo-200">핵심</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-sm font-bold text-slate-900">저온 숙성회 모둠</p>
+                  <p class="text-xs text-slate-600 mt-0.5">쫀득한 식감과 감칠맛을 살린 제철 숙성 생선회</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-sm font-bold text-slate-900">제철 해산물 & 탕류</p>
+                  <p class="text-xs text-slate-600 mt-0.5">숙성회와 곁들이기 좋은 해산물 사이드 및 얼큰한 매운탕</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-2">분위기 · 특징</p>
+              <ul class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>이춘명스페셜을 필두로 한 두툼하고 찰진 숙성회 퀄리티</span></li>
+                <li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>깔끔하고 활기찬 분위기로 회식 및 술자리 만족도가 높음</span></li>
+              </ul>
+            </div>
+
+            <a href="https://naver.me/GwpMwBgB" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#03C75A] hover:bg-[#02b351] text-white font-extrabold text-sm shadow-sm transition">
+              <span class="font-black">N</span> 네이버 지도 열기 ↗
+            </a>
           </div>
         </article>
 
-        <article class="restaurant-card" id="store-4">
-          <div class="catchphrase-banner banner-4">장어에 올인 스끼다시 따위 없음</div>
-          <div class="card-body">
-            <div class="card-head">
-              <h2 class="store-name">강서풍천민물장어</h2>
-              <span class="store-area">방신시장 인근</span>
+        <!-- 후보 04: 강서풍천민물장어 -->
+        <article id="card-4" class="restaurant-card rounded-2xl border border-emerald-200 bg-white shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-3.5 text-white">
+            <div class="flex items-center justify-between text-xs font-semibold text-emerald-100 mb-1">
+              <span>🔥 핵심 캐치프레이즈</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold">후보 04</span>
             </div>
-            <div class="section-label">저녁 메뉴</div>
-            <ul class="menu-list">
-              <li>풍천민물장어 숯불구이</li>
-            </ul>
-            <p class="note-text">장어 본연의 맛과 숯불구이에만 집중하는 직관적인 구성</p>
-            <a class="map-link" href="https://naver.me/GwpMNONd" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>
+            <p class="text-lg font-extrabold tracking-tight">“장어에 올인 스끼다시 따위 없음”</p>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-1.5">
+                직화 숯불구이 · 민물장어 단일 승부
+              </span>
+              <h2 class="text-xl font-extrabold text-slate-900">강서풍천민물장어</h2>
+              <div class="mt-1.5 space-y-1 text-xs font-medium text-slate-600">
+                <p class="text-emerald-700 font-semibold">📍 방신시장 인근</p>
+                <p>₩ 인당 약 4~6만 원대</p>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-2">🍴 저녁 대표 메뉴</p>
+              <div class="space-y-2">
+                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">풍천민물장어 숯불구이</p>
+                    <p class="text-xs text-slate-600 mt-0.5">불필요한 곁들이 반찬 없이 오직 두툼한 민물장어 퀄리티로 승부</p>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-white text-emerald-800 border border-emerald-200">단일 집중</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-2">분위기 · 특징</p>
+              <ul class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>스끼다시를 덜어내고 장어 본연의 맛과 양에 집중한 직관적 구성</span></li>
+                <li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>넓은 홀 좌석과 화력 좋은 숯불 구이로 든든한 보양식 회식에 제격</span></li>
+              </ul>
+            </div>
+
+            <a href="https://naver.me/GwpMNONd" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#03C75A] hover:bg-[#02b351] text-white font-extrabold text-sm shadow-sm transition">
+              <span class="font-black">N</span> 네이버 지도 열기 ↗
+            </a>
           </div>
         </article>
       </div>
 
-      <section class="compare-section" aria-label="식당 한눈에 비교">
-        <h2 class="compare-title">한눈에 비교</h2>
-        <div class="table-wrap">
-          <table>
+      <!-- 하단 핵심 비교표 -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <h2 class="text-base font-extrabold text-slate-900 mb-3">📊 4곳 핵심 한눈에 비교</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[560px] text-xs text-left border-collapse">
             <thead>
-              <tr>
-                <th>구분</th>
-                <th>로바타소노</th>
-                <th>잔상</th>
-                <th>이춘명숙성회</th>
-                <th>강서풍천민물장어</th>
+              <tr class="bg-slate-100 text-slate-800">
+                <th class="p-2.5 border border-slate-200 font-extrabold w-20">구분</th>
+                <th class="p-2.5 border border-slate-200 font-extrabold">1. 로바타소노</th>
+                <th class="p-2.5 border border-slate-200 font-extrabold">2. 잔상</th>
+                <th class="p-2.5 border border-slate-200 font-extrabold">3. 이춘명숙성회</th>
+                <th class="p-2.5 border border-slate-200 font-extrabold">4. 강서풍천민물장어</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-slate-200">
               <tr>
-                <th>캐치프레이즈</th>
-                <td><strong>오스템 뷰 맛집</strong></td>
-                <td><strong>여수식 삼치회와 함께</strong></td>
-                <td><strong>마곡 일대 숙성회 강자</strong></td>
-                <td><strong>장어에 올인 스끼다시 따위 없음</strong></td>
+                <th class="p-2.5 border border-slate-200 bg-slate-50 font-bold">핵심 한줄평</th>
+                <td class="p-2.5 border border-slate-200 font-bold text-rose-700">오스템 뷰 맛집</td>
+                <td class="p-2.5 border border-slate-200 font-bold text-amber-700">여수식 삼치회와 함께</td>
+                <td class="p-2.5 border border-slate-200 font-bold text-indigo-700">마곡 일대 숙성회 강자</td>
+                <td class="p-2.5 border border-slate-200 font-bold text-emerald-700">장어에 올인 스끼다시 따위 없음</td>
               </tr>
               <tr>
-                <th>저녁 핵심</th>
-                <td>소노한상·사시미·뷰</td>
-                <td>여수식 삼치회, 대방어회</td>
-                <td>이춘명스페셜·숙성회</td>
-                <td>풍천민물장어 단일 집중</td>
+                <th class="p-2.5 border border-slate-200 bg-slate-50 font-bold">저녁 대표</th>
+                <td class="p-2.5 border border-slate-200">소노한상 · 사시미 · 숯불구이</td>
+                <td class="p-2.5 border border-slate-200">여수식 숙성 삼치회 · 대방어회</td>
+                <td class="p-2.5 border border-slate-200">이춘명스페셜 · 숙성회 모둠</td>
+                <td class="p-2.5 border border-slate-200">풍천민물장어 숯불구이</td>
               </tr>
               <tr>
-                <th>지도</th>
-                <td><a href="https://naver.me/FeXRguH4" target="_blank" rel="noopener noreferrer">링크</a></td>
-                <td><a href="https://naver.me/5wrftUds" target="_blank" rel="noopener noreferrer">링크</a></td>
-                <td><a href="https://naver.me/GwpMwBgB" target="_blank" rel="noopener noreferrer">링크</a></td>
-                <td><a href="https://naver.me/GwpMNONd" target="_blank" rel="noopener noreferrer">링크</a></td>
+                <th class="p-2.5 border border-slate-200 bg-slate-50 font-bold">추천 포인트</th>
+                <td class="p-2.5 border border-slate-200">프라이빗 룸 · 트윈타워 뷰</td>
+                <td class="p-2.5 border border-slate-200">감성 주점 · 제철 회 조합</td>
+                <td class="p-2.5 border border-slate-200">두툼한 숙성회 · 깔끔한 회식</td>
+                <td class="p-2.5 border border-slate-200">장어 단일 승부 · 든든한 보양</td>
+              </tr>
+              <tr>
+                <th class="p-2.5 border border-slate-200 bg-slate-50 font-bold">예상 예산</th>
+                <td class="p-2.5 border border-slate-200">인당 4~6만 원대</td>
+                <td class="p-2.5 border border-slate-200">인당 3.5~5.5만 원대</td>
+                <td class="p-2.5 border border-slate-200">인당 3.5~5만 원대</td>
+                <td class="p-2.5 border border-slate-200">인당 4~6만 원대</td>
               </tr>
             </tbody>
           </table>
@@ -411,81 +374,91 @@
   </div>
 
   <script>
-    const navButtons = Array.from(document.querySelectorAll('.nav-btn'));
+    const header = document.getElementById('stickyHeader');
+    const pills = Array.from(document.querySelectorAll('.nav-pill'));
     const cards = Array.from(document.querySelectorAll('.restaurant-card'));
-    const stickyHeader = document.getElementById('stickyHeader');
-    const viewToggleBtn = document.getElementById('viewToggleBtn');
+    const toggleBtn = document.getElementById('viewToggleBtn');
     const desktopMedia = window.matchMedia('(min-width: 768px)');
-    let hasManualView = false;
+    let hasManualMode = false;
 
-    function syncScrollMargins() {
-      const headerHeight = stickyHeader.getBoundingClientRect().height;
+    const activeClasses = {
+      'card-1': ['bg-rose-700', 'text-white', 'border-rose-700', 'shadow-sm'],
+      'card-2': ['bg-amber-600', 'text-white', 'border-amber-600', 'shadow-sm'],
+      'card-3': ['bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-sm'],
+      'card-4': ['bg-emerald-700', 'text-white', 'border-emerald-700', 'shadow-sm']
+    };
+    const allColorClasses = Object.values(activeClasses).flat();
+    const inactiveClasses = ['bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-50'];
+
+    function setActivePill(targetId) {
+      pills.forEach((pill) => {
+        const isMatch = pill.dataset.target === targetId;
+        pill.classList.remove(...allColorClasses, ...inactiveClasses);
+        if (isMatch) {
+          pill.classList.add('active', ...(activeClasses[targetId] || activeClasses['card-1']));
+        } else {
+          pill.classList.remove('active');
+          pill.classList.add(...inactiveClasses);
+        }
+      });
+    }
+
+    function updateScrollMargins() {
+      const offset = Math.ceil(header.getBoundingClientRect().height + 14);
       cards.forEach((card) => {
-        card.style.scrollMarginTop = `${Math.ceil(headerHeight + 12)}px`;
+        card.style.scrollMarginTop = `${offset}px`;
       });
     }
 
-    function setDesktopView(isDesktop) {
-      document.body.classList.toggle('desktop-view', isDesktop);
-      viewToggleBtn.textContent = isDesktop ? '모바일 뷰 보기' : 'PC 넓게 보기';
-      viewToggleBtn.setAttribute('aria-pressed', String(isDesktop));
-      setTimeout(syncScrollMargins, 60);
-    }
-
-    function setActiveButton(targetId) {
-      navButtons.forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.target === targetId);
-      });
+    function setView(isDesktop) {
+      document.body.classList.toggle('desktop-mode', isDesktop);
+      document.body.classList.toggle('mobile-mode', !isDesktop);
+      toggleBtn.textContent = isDesktop ? '📱 모바일 뷰 보기' : '🖥️ PC 넓게 보기';
+      toggleBtn.setAttribute('aria-pressed', String(isDesktop));
+      setTimeout(updateScrollMargins, 50);
     }
 
     function scrollToCard(targetId) {
-      const targetEl = document.getElementById(targetId);
-      if (!targetEl) return;
-      syncScrollMargins();
-      const headerHeight = stickyHeader.getBoundingClientRect().height;
-      const top = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
-      window.scrollTo({
-        top: Math.max(0, top),
-        behavior: 'smooth'
-      });
-      setActiveButton(targetId);
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      updateScrollMargins();
+      const offset = header.getBoundingClientRect().height + 14;
+      const y = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      setActivePill(targetId);
     }
 
-    navButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        scrollToCard(btn.dataset.target);
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        scrollToCard(pill.dataset.target);
       });
     });
 
-    setDesktopView(desktopMedia.matches);
+    setView(desktopMedia.matches);
     desktopMedia.addEventListener('change', (event) => {
-      if (!hasManualView) {
-        setDesktopView(event.matches);
+      if (!hasManualMode) {
+        setView(event.matches);
       }
     });
 
-    viewToggleBtn.addEventListener('click', () => {
-      hasManualView = true;
-      setDesktopView(!document.body.classList.contains('desktop-view'));
+    toggleBtn.addEventListener('click', () => {
+      hasManualMode = true;
+      setView(document.body.classList.contains('mobile-mode'));
     });
 
     window.addEventListener('scroll', () => {
-      const headerHeight = stickyHeader.getBoundingClientRect().height;
-      let currentId = cards[0]?.id;
-
+      const offset = header.getBoundingClientRect().height + 40;
+      let current = cards[0]?.id;
       for (const card of cards) {
-        const rect = card.getBoundingClientRect();
-        if (rect.top <= headerHeight + 48) {
-          currentId = card.id;
+        if (card.getBoundingClientRect().top <= offset) {
+          current = card.id;
         }
       }
-      if (currentId) {
-        setActiveButton(currentId);
-      }
+      if (current) setActivePill(current);
     }, { passive: true });
 
-    window.addEventListener('resize', syncScrollMargins);
-    syncScrollMargins();
+    window.addEventListener('resize', updateScrollMargins);
+    updateScrollMargins();
   </script>
 </body>
 </html>
