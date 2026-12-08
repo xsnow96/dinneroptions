@@ -449,12 +449,32 @@
       });
     }
 
+    function alignDesktopMenuSections() {
+      const menuSections = cards.map((card) => card.querySelector('.card-body > div:nth-child(2)'));
+      menuSections.forEach((section) => {
+        section.style.minHeight = '';
+      });
+
+      if (!document.body.classList.contains('desktop-mode')) return;
+
+      for (let rowStart = 0; rowStart < menuSections.length; rowStart += 2) {
+        const row = menuSections.slice(rowStart, rowStart + 2);
+        const rowHeight = Math.max(...row.map((section) => section.getBoundingClientRect().height));
+        row.forEach((section) => {
+          section.style.minHeight = `${rowHeight}px`;
+        });
+      }
+    }
+
     function setView(isDesktop) {
       document.body.classList.toggle('desktop-mode', isDesktop);
       document.body.classList.toggle('mobile-mode', !isDesktop);
       toggleBtn.textContent = isDesktop ? '📱 모바일 뷰 보기' : '🖥️ PC 넓게 보기';
       toggleBtn.setAttribute('aria-pressed', String(isDesktop));
-      setTimeout(updateScrollMargins, 50);
+      setTimeout(() => {
+        alignDesktopMenuSections();
+        updateScrollMargins();
+      }, 50);
     }
 
     function scrollToCard(targetId) {
@@ -496,7 +516,11 @@
       if (current) setActivePill(current);
     }, { passive: true });
 
-    window.addEventListener('resize', updateScrollMargins);
+    window.addEventListener('resize', () => {
+      alignDesktopMenuSections();
+      updateScrollMargins();
+    });
+    document.fonts.ready.then(alignDesktopMenuSections);
     updateScrollMargins();
   </script>
 </body>
